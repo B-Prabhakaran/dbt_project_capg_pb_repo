@@ -1,0 +1,32 @@
+version: 2
+ 
+models:
+  - name: src_host
+    tests:
+      - dbt_expectations.expect_table_row_count_to_equal:
+          value: 14110
+          description: "this model refers data from host table"
+        
+    columns:
+      - name: host_id
+        datatype: varchar(255)
+        description: "First column of this model"
+        tests:
+          - relationships:
+              arguments:
+                to: ref('src_listing')
+                field: listing_id
+          
+ 
+      - name: host_name
+        datatype: varchar(255)
+        description: "This is the second column of this model"
+        tests:
+          - not_null
+          - unique
+          - accepted_values:
+              arguments: # available in v1.10.5 and higher. Older versions can set the <argument_name> as the top-level property.
+                values: ['Ion', 'Britta']
+ 
+ 
+ 

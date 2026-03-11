@@ -1,0 +1,1 @@
+select count(*),host_id from {{ ref('dim_host_cleansed') }}  group by host_id having count(*) >1

@@ -1,0 +1,25 @@
+version: 2
+
+exposures:
+  - name: pb_dahsboard_report
+    label: pb_dahsboard_report
+    type: dashboard
+    url: https://app.snowflake.com/us-east-1/enc41604/#/pb_dashboard-d4g6bBW9n
+    description: "this is my first dashboard"
+    depends_on: 
+      - ref("dim_host_cleansed")
+      - ref("dim_listing_cleansed")
+    owner: 
+      name: pb_dbt
+      email: rbprabhakaran@gmail.com
+
+  - name: dahsboard_report2_pb
+    label: dahsboard_report2_pb
+    type: dashboard
+    url: https://www.facebook.com
+    description: "this is home page of FB"
+    depends_on: 
+      - ref("dim_host_cleansed")
+    owner: 
+      name: pb_dbt
+      email: rbprabhakaran@gmail.com

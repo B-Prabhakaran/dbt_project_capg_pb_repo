@@ -1,0 +1,1 @@
+{{ pb_generic_test_notnull (model=ref('dim_listing_cleansed'),column_name='host_id') }}

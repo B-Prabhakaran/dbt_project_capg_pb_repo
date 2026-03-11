@@ -1,0 +1,16 @@
+version: 2
+ 
+seeds:
+  - name: friday
+    description: "Awesome day"
+    config:
+      quote_columns: true
+      delimited: ","
+      column_types:
+        c_id: varchar(250)
+        abc_name: varchar(301)
+        country: varchar(420)
+ 
+ 
+ 
+ 
